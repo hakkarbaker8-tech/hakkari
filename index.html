@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
+<link rel="icon" type="image/webp" href="cat.webp">
 <title>Knit your way to the exam</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Spectral:wght@500;600&display=swap">
@@ -150,9 +151,9 @@ canvas{display:block;width:100%}[hidden]{display:none!important}
 <style>
 #duel{background:var(--cream);color:var(--ink);min-height:100vh}#duel .w{padding-block:18px 48px;max-width:720px}#duel h1{font-size:clamp(30px,5vw,44px);color:var(--red);margin:14px 0 8px}#duel h2{font-size:21px;margin:32px 0 8px}#duel .m{background:var(--red);color:#fff}#duelc{max-width:240px;font:600 22px Inter;text-transform:uppercase}#duel button:focus-visible{outline-color:var(--copper)}
 </style>
-<main id="duel" hidden><div class="w"><div class="bar"><button id="ux" class="q">Home</button></div><h1>Challenge a friend</h1><p>You both get the same 10 questions, with no hints. The higher score wins.</p>
-<h2>Start a new challenge</h2><p>Play first. After the last question you get a link to send to your friend.</p><button id="und" class="m" style="margin-top:12px">Play and make a link</button>
-<h2>Did a friend send you a code?</h2><div class="go"><input id="duelc" aria-label="Challenge code" placeholder="KX7PD-8" autocomplete="off" maxlength="10"><button id="ugo" class="m">Play it</button></div><p id="ue" aria-live="polite" style="margin-top:8px"></p></div></main>
+<main id="duel" hidden><div class="w"><div class="bar"><button id="ux" class="q">Home</button></div><h1 id="uh">Challenge a friend</h1><p>You both get the same 10 questions, with no hints. The higher score wins.</p>
+<div id="unb"><h2>Start a new challenge</h2><p>Play first. After the last question you get a link to send to your friend.</p><button id="und" class="m" style="margin-top:12px">Play and make a link</button></div>
+<h2 id="uc">Did a friend send you a code?</h2><div class="go"><input id="duelc" aria-label="Challenge code" placeholder="KX7PD-8" autocomplete="off" maxlength="10"><button id="ugo" class="m">Play it</button></div><p id="ue" aria-live="polite" style="margin-top:8px"></p></div></main>
 
 <style>
 #mu{position:fixed;top:12px;right:12px;z-index:9}#mb{background:var(--cream);color:var(--red);min-height:44px;padding:8px 15px;font-size:15px;box-shadow:0 0 0 2px var(--red)}

@@ -120,7 +120,7 @@ $('eggs').onclick=e=>{const b=e.target.closest('button');if(b)fight(+b.dataset.n
 
 // ---- the quiz. modes: exam, topic, miss, daily, duel, rush
 let G=null,tick=0;const VIEWS=['home','play','end','duck','board','duel','sweater','ready','write','read'];
-const show=v=>{for(const i of VIEWS)$(i).hidden=i!=v;document.body.classList.toggle('pl',v=='play');if(v!='play')clearInterval(tick);scrollTo(0,0)};
+const show=v=>{for(const i of VIEWS)$(i).hidden=i!=v;document.body.classList.toggle('pl',v=='play');if(v=='duel'){$('unb').hidden=false;$('uh').textContent='Challenge a friend';$('uc').textContent='Did a friend send you a code?'}if(v!='play')clearInterval(tick);scrollTo(0,0)};
 // keep the unfinished game on this device; the clock stops while the page is closed
 const keep=()=>{if(G&&!G.over&&G.mode!='rush'){G.left=G.end?Math.max(0,G.end-Date.now()):0;store.cur=G;save()}};
 const make=r=>q=>({id:q.id,o:mix([0,1,2,3],r),a:null,h:0,x:[]});
@@ -260,7 +260,7 @@ addEventListener('pointerdown',e=>{if(!$('mu').contains(e.target))panel(false)})
 let begun=0;const begin=e=>{if(begun||e&&$('mu').contains(e.target))return;if(store.tune){begun=1;Music.play(store.tune)}};
 for(const k of['click','keydown'])addEventListener(k,begin,true);
 // a challenge link ends in #duel-kx7pd-8; it opens a ready page, so the first tap also unlocks the sound
-const invite=()=>{const m=/^#duel-(.+)$/.exec(location.hash),d=m&&readDuel(m[1]);if(!d)return false;try{history.replaceState(null,'',location.pathname)}catch(e){}show('duel');$('duelc').value=d[0]+(d[1]==null?'':'-'+d[1]);$('ue').textContent=d[1]==null?`A friend sent you this ${MOD[codeMod(d[0])].w} challenge.`:`Your friend got ${d[1]} of 10 in ${MOD[codeMod(d[0])].w}. Press “Play it” to beat that.`;return true};
+const invite=()=>{const m=/^#duel-(.+)$/.exec(location.hash),d=m&&readDuel(m[1]);if(!d)return false;try{history.replaceState(null,'',location.pathname)}catch(e){}show('duel');$('unb').hidden=true;$('uh').textContent='A friend challenged you!';$('uc').textContent='Your challenge code';$('duelc').value=d[0]+(d[1]==null?'':'-'+d[1]);$('ue').textContent=d[1]==null?`A friend sent you this ${MOD[codeMod(d[0])].w} challenge.`:`Your friend got ${d[1]} of 10 in ${MOD[codeMod(d[0])].w}. Press “Play it” to beat that.`;return true};
 addEventListener('hashchange',invite);
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({G}));
 const boot=d=>{home();if(!d?.G||d.G.over)askName();if(invite())return;if(d?.G?.q?.every(e=>by[e.id])){G=d.G;G.over?finish():run()}};
