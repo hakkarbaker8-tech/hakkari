@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Knit your way to the exam</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Spectral:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light;--red:#7A1B28;--deep:#5A111C;--cream:#FBF0D5;--ink:#33211C;--gold:#E8B14A;--copper:#BF5A28;--green:#2F6B45}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:var(--red);color:var(--cream);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.14;margin:0}h1{font-weight:500;letter-spacing:-.012em}button{font-family:Inter,system-ui,sans-serif;font-weight:600;margin:0}
+p{margin:0}button{font-size:16px;line-height:1.25;border:0;border-radius:6px;min-height:48px;padding:12px 20px;cursor:pointer;background:var(--gold);color:var(--ink)}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}button.q{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}button:disabled{opacity:.4;cursor:default}
+canvas{display:block;width:100%}[hidden]{display:none!important}
+.w{max-width:1080px;margin:auto;padding:0 max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{position:relative;overflow:hidden;min-height:min(820px,100vh);background:#2A1410 url(dusk.jpg) 60% 100%/cover;color:#FFF6E6;display:flex;align-items:center}.hero.day{background-image:url(day.jpg)}.hero.night{background-image:url(night.jpg)}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1a0a08d9,#1a0a08a6 36%,#1a0a081a 64%,#1a0a0800),linear-gradient(0deg,#1a0a08b3,#1a0a0800 30%)}
+.ti{position:relative;padding:70px 16px 70px calc(max(5vw,16px) + max(0px,(100vw - 1080px)/2));max-width:calc(700px + max(5vw,16px) + max(0px,(100vw - 1080px)/2))}.hero h1{font-size:clamp(42px,6.4vw,78px);line-height:1.02;max-width:9em;text-wrap:balance}.hero .lead{font-size:18px;margin:18px 0 28px;max-width:29em}
+#hi{font:500 21px/1.3 Spectral;color:#F3C878;margin-bottom:8px;overflow-wrap:anywhere}
+#sun{position:absolute;right:16px;bottom:14px;background:#1a0a0899;color:#FFF6E6;font-size:14px;font-weight:500;min-height:44px;padding:8px 14px}
+#mods{display:flex;flex-wrap:wrap;gap:0 26px;margin:20px 0 0}#mods button{background:none;color:#FFF6E6;border-radius:0;padding:8px 0;min-height:54px;font:500 20px/1.2 Spectral;text-align:left;border-bottom:3px solid #FFF6E655}#mods small{display:block;font:400 14px/1.4 Inter;opacity:.9}#mods button[aria-pressed=true]{border-color:#F3C878;color:#F3C878}
+.go{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.go button{font-size:17px;padding:14px 22px}
+.hero .go .q{background:#1a0a0880;box-shadow:inset 0 0 0 1.5px #FFF6E6aa}
+#duel button:focus-visible{outline-color:var(--copper)}
+#sw{display:inline-flex;align-items:center;gap:10px}#sw svg{width:30px}
+#duck button:focus-visible,#duel button:focus-visible{outline-color:var(--copper)}
+.pts{display:flex;flex-wrap:wrap;gap:4px 32px;margin-top:26px;font-size:15px}.pts b{display:block;font:500 30px/1.15 Spectral;color:#F3C878}
+.talk{max-width:680px;margin:14px 0 6px;display:grid;grid-template-columns:auto 1fr;gap:2px 20px;align-items:center}.talk img{width:auto;height:112px;grid-row:1/3;display:block;filter:drop-shadow(0 0 14px #FBEFCF40)}.talk small{align-self:end}.talk p{align-self:start}
+.ft{background:linear-gradient(#4a0d1800,#4a0d1859 60%),url(wool.jpg) center 0/495px auto;color:#FFF6E6}#fg img{filter:drop-shadow(0 0 12px #ffd9a029)}.ft .w{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}.ft button{background:none;color:#FFF6E6;border-radius:0;text-align:left;padding:18px 0 0;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;min-height:0}.ft img{display:block;align-self:end}#fg img{width:176px;margin-bottom:10px}#fc img{width:122px}.ft button:hover b{text-decoration:underline;text-underline-offset:4px}.ft b{display:block;font:500 26px/1.15 Spectral}.ft span{display:block;font:400 15.5px/1.45 Inter;margin-top:4px}
+@media(max-width:680px){.ft .w{grid-template-columns:1fr}.ft button{grid-template-columns:132px 1fr;gap:14px;padding-top:12px}#fg img{width:132px;margin-bottom:8px}#fc img{width:104px;margin:0 auto}#fc div{padding-bottom:14px}}
+.talk p{font:500 25px/1.32 Spectral}.talk small{font-size:14.5px;font-weight:600;color:#F3C878}
+#home h2{font-size:24px;margin:0 0 4px}.sec{padding-block:34px}
+.ls{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 30px;margin-top:10px}
+.ls button{background:none;color:inherit;border-radius:0;border-top:1px solid #B9646A;text-align:left;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:13px 2px;min-height:64px}
+.ls a{color:inherit;text-decoration:none;border-top:1px solid #B9646A;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:13px 2px;min-height:64px;font:600 16px Inter,sans-serif}.ls a:hover,.ls button:hover{color:var(--gold)}.ls small{display:block;font:400 14.5px/1.4 Inter,sans-serif;opacity:.9;margin-top:2px}.ls b{font:600 15px Inter;color:var(--gold);white-space:nowrap}
+.dp{background:var(--deep)}.nt{font-size:15px;max-width:44em;color:#F3DDBF}
+@media(max-width:680px){.go button{font-size:16px;padding:13px 15px}.hero{min-height:0;align-items:flex-start;background-size:auto 440px;background-repeat:no-repeat;background-position:64% 100%;background-color:#21110e}.hero::before{background:linear-gradient(0deg,#1a0a0899,#1a0a0800 90px),linear-gradient(0deg,#21110e00 250px,#21110eb8 330px,#21110e 420px)}.ti{padding:74px 16px 345px}#mods{gap:4px 22px}#mods button{font-size:18px}}
+</style>
+<main id="home">
+<div class="hero" id="hero"><div class="ti"><p id="hi" hidden></p><h1>Knit your way to the exam</h1><div id="mods" role="group" aria-label="Choose a module"></div><p class="lead" id="lead"></p>
+<div class="go"><button id="cont" hidden></button><button id="knitnext"></button><button id="exam" class="q">Mock exam</button><button id="wrb" class="q"></button><button id="sw" class="q"><span id="swt"></span></button><button id="bkgo" class="q" hidden><svg viewBox="0 0 16 18" aria-hidden="true"><g class="ar"><path d="M8 1v14M2 9l6 6 6-6" fill="none" stroke="#F3C878" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g></svg>Files to study</button></div><div class="pts" id="pts"></div></div>
+<button id="sun"></button></div>
+<div style="height:88px;background:url(knit.jpg) center/auto 88px" role="img" aria-label="Red knitted wool with a cream winter pattern"></div>
+<style>
+#books{background:var(--deep)}#books .w{padding-block:30px 34px}#books h2{display:flex;align-items:center;gap:12px}.sig{width:12px;height:12px;border-radius:50%;background:var(--gold);flex:none;animation:sig 1.8s ease-out infinite}
+@keyframes sig{0%{box-shadow:0 0 0 0 #E3A93Ccc}70%,100%{box-shadow:0 0 0 14px #E3A93C00}}@keyframes dn{0%,100%{transform:translateY(-4px)}50%{transform:translateY(3px)}}.ar{animation:dn 1.3s ease-in-out infinite}
+#bks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}#bks a{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 16px;align-items:center;background:#7A1B28;color:#FFF6E6;text-decoration:none;border-radius:8px;padding:18px}#bks svg{width:44px;grid-row:1/3}#bks span b{display:block;font:500 21px/1.2 Spectral}#bks small{display:block;font-size:14px;margin-top:3px}#bks em{font:600 15px Inter;background:var(--gold);color:var(--ink);border-radius:6px;padding:11px 14px;text-align:center;margin-top:8px}#bks a:hover em{background:#F3C878}#bks a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#bkgo{display:inline-flex;align-items:center;gap:10px}#bkgo svg{width:16px;overflow:visible}
+@media(max-width:820px){#bks{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){.sig,.ar{animation:none}}
+</style>
+<div id="books" hidden><div class="w"><h2><i class="sig"></i>Files to study</h2><p>These books were made from the course materials. Read first, then play.</p><div id="bks"></div></div></div>
+<div class="ft"><div class="w"><button id="fg"><img src="gorilla.webp" alt="A gorilla with a serious face"><div><b>Race the clock</b><span>60 seconds with a coach who has had eleven coffees.</span></div></button><button id="fc"><img src="cat.webp" alt="A white cat with wide, shocked eyes"><div><b>Practise with the Cat</b><span id="fcs"></span></div></button></div></div>
+<div class="w sec"><h2>Play against the class</h2><div class="ls" id="modes"></div></div>
+<div class="dp"><div class="w sec"><h2>Practise one topic</h2><p>You play in short rounds, with hints and explanations. New questions come first, and a question that you got wrong comes back until you know it.</p><div class="ls" id="topics"></div>
+<div class="go" style="margin-top:22px"><button id="miss" class="q" hidden></button></div></div></div>
+<div class="w sec"><p class="nt" id="nt"></p></div>
+</main>
+
+<style>
+#play{display:grid;grid-template-columns:300px 1fr;min-height:100vh}
+#play aside{background:var(--deep);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:flex-end}
+.sheet{background:var(--cream);color:var(--ink);padding:22px clamp(16px,4vw,52px) 40px}.sheet>*{max-width:720px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font:600 15px Inter;margin-bottom:22px}.top button{min-height:44px;padding:8px 14px;font-size:14px}
+#qt{font-size:clamp(20px,3vw,25px);line-height:1.32;margin-bottom:18px}
+#op{display:grid;gap:10px}#op button{background:#fff;color:var(--ink);text-align:left;font:500 16.5px/1.4 Inter,sans-serif;display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:center;box-shadow:0 0 0 1.5px #DCC49A;padding:13px 15px}
+#op i{font:600 15px/30px Inter;width:30px;height:30px;text-align:center;border-radius:50%;background:#F3DFB4}
+#op button:not(:disabled):hover{box-shadow:0 0 0 2px var(--copper)}#op button:disabled{opacity:1}#op .sel{box-shadow:0 0 0 3px var(--red)}#op .sel i{background:var(--red);color:#fff}
+#op .ok{box-shadow:0 0 0 3px var(--green);background:#E9F2E2}#op .ok i{background:var(--green);color:#fff}#op .no{box-shadow:0 0 0 3px #B5331F;background:#FBE6DC}#op .no i{background:#B5331F;color:#fff}#op .out{opacity:.38!important;text-decoration:line-through}
+#sk{color:var(--copper)}#sk.hot{background:var(--copper);color:#fff;border-radius:20px;padding:5px 13px}#tm.lo{color:#B5331F}#fb{margin-top:16px;font-size:16.5px}#fb .c{display:grid;grid-template-columns:78px 1fr;gap:14px;align-items:start}#fb .c img{width:78px;display:block;-webkit-mask:linear-gradient(#000 78%,#0000);mask:linear-gradient(#000 78%,#0000)}#fb .c b{display:block;font:500 21px/1.3 Spectral;margin-bottom:5px}#fb .c small{display:block;font-size:14px;color:#80530A;font-weight:600;margin-bottom:1px}#fb b{font-weight:600}
+.nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.nav .m{background:var(--red);color:#fff}.sheet button:focus-visible{outline-color:var(--copper)}
+.ch{margin:0 0 20px}.ch p{font-weight:600;font-size:14.5px;margin-bottom:8px}.ch div{display:grid;grid-template-columns:minmax(92px,168px) 1fr;gap:10px;align-items:center;font-size:14.5px;margin:5px 0}.ch span{display:flex;align-items:center;gap:7px;font-weight:600}.ch span::before{content:"";height:20px;border-radius:0 4px 4px 0;background:var(--k);width:calc(var(--v)*.82%);min-width:2px;flex:none}
+@media(max-width:820px){#play{display:block}#play aside{height:112px;z-index:2}.sheet{padding-top:14px;min-height:calc(100vh - 112px)}.top{margin-bottom:14px}}
+</style>
+<main id="play" hidden><aside><canvas id="knit" role="img" aria-label="Your knitting so far"></canvas></aside>
+<section class="sheet"><div class="top"><span id="no"></span><span id="sk"></span><span id="tm"></span><button id="quit" class="q">Save and leave</button></div>
+<div id="cht"></div><h2 id="qt" tabindex="-1" style="outline:0"></h2><div id="op"></div><div id="fb" aria-live="polite"></div>
+<div class="nav"><button id="back" class="q">Back</button><button id="hint" class="q">Give me a hint</button><button id="next" class="m">Next</button></div></section></main>
+
+<style>
+#end .w{padding-block:28px 56px}.sc{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:end;margin-bottom:16px}.sc strong{font:600 clamp(64px,13vw,112px)/.95 Inter;color:var(--gold)}.sc h1{font-size:clamp(26px,4vw,38px);max-width:14em}
+#bars{margin:14px 0 6px;max-width:760px}#bars div{display:grid;grid-template-columns:minmax(120px,230px) 1fr auto;gap:12px;align-items:center;padding:7px 0;font-size:15px}#bars u{height:14px;border-radius:7px;background:#5A111C;overflow:hidden}#bars u::before{content:"";display:block;height:100%;width:calc(var(--v)*1%);background:var(--gold)}
+#vsf{display:grid;gap:8px;max-width:620px;margin-top:16px}#vsf div{display:grid;grid-template-columns:110px 1fr 52px;gap:12px;align-items:center;font:600 16px Inter}#vsf u{height:26px;border-radius:6px;background:var(--gold);width:calc(var(--v)*1%);min-width:4px}#vsf div+div u{background:#D98A6A}.nm{display:grid;gap:5px;max-width:300px;margin-top:18px;font-size:15px}.nm input,#duelc,#pst{font:16px Inter;padding:11px 13px;border:0;border-radius:10px;background:#fff;color:var(--ink);width:100%;box-shadow:inset 0 0 0 1.5px #C9A97A}
+#end h2{font-size:23px;margin:34px 0 4px}#rev{max-width:760px}#rev article{border-top:1px solid #B9646A;padding:16px 0}#rev h3{font-size:17px;line-height:1.35;margin-bottom:8px}#rev p{margin-top:4px}#rev .g{color:#CBE5B5}#rev .r{color:#FFC2A8}
+</style>
+<main id="end" hidden><canvas id="done" height="300" role="img" aria-label="Your finished knitting"></canvas><div class="w">
+<div class="sc"><strong id="pt"></strong><h1 id="vd"></h1></div><p id="vs" style="max-width:40em"></p>
+<div class="talk"><img id="wi" alt=""><small id="wv"></small><p id="wt"></p></div><div id="vsf"></div><label class="nm" id="nmw">Your name for the scoreboard<input id="nm2" maxlength="16" autocomplete="off"></label><div class="go" style="margin-top:20px"><button id="more" hidden></button><button id="fix">Practise my mistakes</button><button id="again" class="q">Start a new exam</button><button id="copy" class="q">Copy my result</button><button id="hm" class="q">Home</button></div>
+<h2>Your score by topic</h2><div id="bars"></div><h2 id="rh">Review your answers</h2><div id="rev"></div></div></main>
+
+<style>
+#duck{background:var(--cream);color:var(--ink);min-height:100vh}#duck .w{padding-block:18px 48px;max-width:860px}.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;font:600 15px Inter;padding-right:92px;min-height:48px}
+.stage{margin:22px 0 26px}.stage small{font-size:15px;font-weight:600;color:#80530A}.say{font:500 clamp(30px,5.4vw,50px)/1.12 Spectral;color:var(--red);max-width:17em;margin-top:4px}
+#dq{font-size:19px;margin-bottom:12px}#do{display:grid;gap:10px}#do button,#eggs button{background:#fff;color:var(--ink);text-align:left;font:500 16.5px/1.4 Inter;box-shadow:0 0 0 1.5px #DCC49A;padding:13px 16px}#do .ok{box-shadow:0 0 0 3px var(--green);background:#E9F2E2}#do .no{box-shadow:0 0 0 3px #B5331F;background:#FBE6DC}#do button:disabled{opacity:1}
+#df{margin:16px 0;font-size:16.5px}#duck .m{background:var(--red);color:#fff}#duck h2{font-size:21px;margin:34px 0 10px}#eggs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px}#eggs button{font-size:15px;min-height:54px}#eggs .won{background:var(--green);color:#fff;box-shadow:none}
+</style>
+<main id="duck" hidden><div class="w"><div class="bar"><button id="dx" class="q">Home</button><span id="dn"></span></div>
+<div class="stage"><small>The Duck says</small><div class="say" id="ds"></div></div>
+<h3 id="dq"></h3><div id="do"></div><div id="df" aria-live="polite"></div><button id="dnx" class="m" hidden></button>
+<h2>All 16 myths</h2><div id="eggs"></div></div></main>
+
+<style>
+#board .w{padding-block:18px 56px;max-width:860px}#board h1{font-size:clamp(30px,5vw,44px);margin:12px 0 6px}#board h2{font-size:21px;margin:32px 0 6px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}.tabs button{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px #D9A0A0;padding:9px 15px;min-height:44px;font-size:15px}.tabs button[aria-pressed=true]{background:var(--gold);color:var(--ink);box-shadow:none}
+#rk{list-style:none;margin:0;padding:0}#rk li{display:grid;grid-template-columns:34px minmax(70px,170px) 1fr auto 44px;gap:12px;align-items:center;padding:9px 0;border-top:1px solid #B9646A;font:600 16px Inter}#rk li>span:first-child{font-size:23px;color:var(--gold)}#rk .nme{overflow-wrap:anywhere}#rk u{height:18px;border-radius:5px;background:#D98A6A;width:calc(var(--v)*1%);min-width:3px}#rk .me u{background:var(--gold)}#rk button{min-height:44px;padding:0;background:none;color:#F3DDBF;font:400 14px Inter}
+#pst{min-height:104px;resize:vertical;margin:8px 0 10px}#board p{max-width:42em}
+@media(max-width:560px){#rk li{grid-template-columns:28px 1fr auto 40px;gap:4px 8px}#rk .br{grid-column:2/4;grid-row:2}}
+</style>
+<main id="board" hidden><div class="w"><div class="bar"><button id="bx" class="q">Home</button></div><h1>Scoreboard</h1><p id="bi"></p>
+<div class="tabs" id="tabs"></div><ol id="rk"></ol>
+<label class="nm">Your name<input id="nm" maxlength="16" autocomplete="off"></label>
+<div class="go" style="margin-top:14px"><button id="mine">Copy my score</button><button id="tab" class="q">Copy the ranking</button></div><p id="bm" aria-live="polite" style="margin-top:10px"></p>
+<h2>Add your friends</h2><p>Each person presses “Copy my score” and pastes it in the group chat. Then copy the messages from the chat and paste them here. The game finds every score by itself.</p>
+<textarea id="pst" aria-label="Paste the messages from the group chat"></textarea><button id="addb">Add the scores</button></div></main>
+
+<style>
+#sweater{background:var(--cream);color:var(--ink);min-height:100vh}#sweater .w{padding-block:18px 44px;max-width:860px;text-align:center}#sweater h1{font-size:clamp(28px,5vw,42px);color:var(--red);margin:10px 0 4px}#sweater .hg{display:block;width:min(52%,300px);margin:14px auto -12px;overflow:visible}#jump{cursor:pointer;width:min(100%,560px);margin:auto}#sweater .go{justify-content:center;margin-top:20px}#sweater .m{background:var(--red);color:#fff}#sweater button:focus-visible{outline-color:var(--copper)}
+</style>
+<main id="sweater" hidden><div class="w"><div class="bar"><button id="wx" class="q">Home</button></div><h1 id="jp"></h1><p>Tap a part to knit it.</p>
+<svg class="hg" viewBox="0 0 200 66" aria-hidden="true"><path d="M100 27v-7c0-6 10-6 10-13a9 9 0 0 0-18-1" fill="none" stroke="#8C5A3A" stroke-width="4" stroke-linecap="round"/><path d="M100 27L176 62H24Z" fill="none" stroke="#A9713F" stroke-width="7" stroke-linejoin="round"/></svg>
+<canvas id="jump" role="img" aria-label="A sweater with ten parts. Finished topics are knitted."></canvas><div class="go"><button id="wn" class="m"></button></div></div></main>
+
+<style>
+#ready{background:linear-gradient(90deg,#1a0a08d0,#1a0a0880 50%,#1a0a0833),url(dusk.jpg) 60% 100%/cover;min-height:100vh}#ready .w{padding-block:18px 60px;max-width:1000px}#ready .rr{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end;margin-top:15vh}#ready .rr img{width:min(32vw,330px);display:block;filter:drop-shadow(0 16px 14px #0009)}#ready h1{font-size:clamp(32px,4.4vw,52px);margin:0 0 6px;max-width:10em;text-wrap:balance}#ready p{font-size:18px;max-width:26em;margin-top:14px}#ready small{font-size:15px;font-weight:600;color:#F3C878}#ready .m{margin-top:26px;font-size:20px;padding:16px 52px}
+@media(max-width:680px){#ready .rr{grid-template-columns:1fr;gap:22px;margin-top:8vh}#ready .rr img{width:210px;order:-1}}
+</style>
+<style>
+#read{position:fixed;inset:0;display:flex;flex-direction:column;background:#3A0C14}#read[hidden]{display:none}.rb{display:flex;align-items:center;gap:8px;padding:8px 100px 8px 12px;background:var(--deep);flex:none;font-size:15px}.rb b{font:500 19px/1.1 Spectral;margin-right:auto;padding-left:6px}.rb button{min-height:44px;min-width:44px;padding:8px 12px}.rb input{width:58px;min-height:44px;font:16px Inter;text-align:center;border:0;border-radius:6px;background:#fff;color:var(--ink)}
+#rdv{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}#rds{--z:1;position:relative;width:calc(min(100%,900px)*var(--z));margin:0 auto}#rds img{display:block;width:100%;height:auto}
+@media(max-width:620px){.rb{flex-wrap:wrap;padding:8px 100px 8px 10px;row-gap:6px}.rb b{flex:1}.rb .br2{flex-basis:100%;height:0}}
+</style>
+<main id="read" hidden><div class="rb"><button id="rdx" class="q">Back</button><b id="rdt"></b><i class="br2"></i><label>Page <input id="rdg" type="number" inputmode="numeric" min="1"></label><span id="rdn"></span><button id="rdm" class="q" aria-label="Make the page smaller">−</button><button id="rdp" class="q" aria-label="Make the page bigger">+</button></div><div id="rdv" tabindex="0"><div id="rds"></div></div></main>
+
+<style>
+#write{background:var(--cream);color:var(--ink);min-height:100vh}#write .w{padding-block:18px 56px;max-width:860px}#write h1{font:500 clamp(23px,3.4vw,32px)/1.25 Spectral;color:var(--red);margin:18px 0 14px;max-width:26em}#write h2{font-size:21px;margin:36px 0 10px}#write .m{background:var(--red);color:#fff}#write button:focus-visible{outline-color:var(--copper)}
+#wa{width:100%;min-height:190px;resize:vertical;font:17px/1.6 Inter,sans-serif;padding:15px;border:0;border-radius:8px;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px #C9A97A}#wa:focus{outline:3px solid var(--copper)}#write .un{display:flex;justify-content:space-between;gap:14px;font-size:15px;margin:6px 0 14px}
+#wm{outline:0;margin-top:26px;border-top:2px solid var(--red);padding-top:18px}#wm h2{margin:0 0 8px}#wmb p{margin:0 0 10px;max-width:40em;font-size:17px;line-height:1.6}#wm ul{margin:6px 0 14px;padding-left:20px}#wm li{margin:4px 0}#wsr{font-size:15px;color:#80530A;font-weight:600;margin:12px 0 18px}
+#wl2{display:grid;gap:0}#wl2 button{background:none;color:var(--ink);border-radius:0;border-top:1px solid #DCC49A;text-align:left;font:500 16px/1.4 Inter;padding:13px 4px;min-height:48px}#wl2 button:hover,#wl2 [aria-current]{color:var(--red)}#wl2 [aria-current]{font-weight:600}#wl2 .won::after{content:"  Written";color:var(--green);font-weight:600;white-space:pre}
+</style>
+<main id="write" hidden><div class="w"><div class="bar"><button id="wrx" class="q">Home</button><span id="wn2"></span></div><h1 id="wq"></h1>
+<textarea id="wa" aria-labelledby="wq" placeholder="Write your answer here."></textarea><div class="un"><span id="wcount"></span><span>Saved on this device</span></div><p id="wc" aria-live="polite" style="font-weight:600;margin-bottom:10px"></p><button id="wsh" class="m">Show a model answer</button>
+<div id="wm" tabindex="-1" hidden><h2>One good answer</h2><div id="wmb"></div><p id="wsr"></p><h2>Check yourself</h2><ul><li>Did I answer the question in my first sentence?</li><li>Did I name a theory, a study or a method?</li><li>Did I give a reason or an example?</li></ul><p>The game cannot give you a mark. Don’t learn the model by heart: use your own words and your own example.</p><button id="wnx" class="m" style="margin-top:16px">Next question</button></div>
+<h2>All written questions</h2><div id="wl2"></div></div></main>
+
+<main id="ready" hidden><div class="w"><div class="bar"><button id="rx" class="q">Home</button></div><div class="rr"><div><h1 id="rt"></h1><small>The Gorilla, your coach</small><p>60 seconds. As many right answers as you can. A mistake costs 3 seconds.</p><button id="rgo" class="m">Go!</button></div><img src="gorilla.webp" alt="A gorilla with a serious face"></div></div></main>
+
+<style>
+#duel{background:var(--cream);color:var(--ink);min-height:100vh}#duel .w{padding-block:18px 48px;max-width:720px}#duel h1{font-size:clamp(30px,5vw,44px);color:var(--red);margin:14px 0 8px}#duel h2{font-size:21px;margin:32px 0 8px}#duel .m{background:var(--red);color:#fff}#duelc{max-width:240px;font:600 22px Inter;text-transform:uppercase}#duel button:focus-visible{outline-color:var(--copper)}
+</style>
+<main id="duel" hidden><div class="w"><div class="bar"><button id="ux" class="q">Home</button></div><h1>Challenge a friend</h1><p>You both get the same 10 questions, with no hints. The higher score wins.</p>
+<h2>Start a new challenge</h2><p>Play first. After the last question you get a link to send to your friend.</p><button id="und" class="m" style="margin-top:12px">Play and make a link</button>
+<h2>Did a friend send you a code?</h2><div class="go"><input id="duelc" aria-label="Challenge code" placeholder="KX7PD-8" autocomplete="off" maxlength="10"><button id="ugo" class="m">Play it</button></div><p id="ue" aria-live="polite" style="margin-top:8px"></p></div></main>
+
+<style>
+#mu{position:fixed;top:12px;right:12px;z-index:9}#mb{background:var(--cream);color:var(--red);min-height:44px;padding:8px 15px;font-size:15px;box-shadow:0 0 0 2px var(--red)}
+#mp{position:absolute;right:0;top:52px;width:min(290px,calc(100vw - 24px));background:var(--cream);color:var(--ink);border-radius:14px;padding:16px;box-shadow:0 6px 0 #3d0a12;display:grid;gap:8px}
+#mp button{background:#fff;text-align:left;box-shadow:0 0 0 1.5px #DCC49A;min-height:46px}#mp button[aria-pressed=true]{background:var(--red);color:#fff}#mp label{display:grid;gap:4px;font-size:15px;margin-top:4px}#mp input[type=range]{width:100%;height:32px;accent-color:var(--red)}#mp .c{grid-template-columns:24px 1fr;align-items:center;min-height:44px;gap:10px}#mp .c input{width:22px;height:22px;accent-color:var(--red)}#mp p{font-size:13.5px}
+@media(min-width:821px){.pl #mu{right:auto;left:12px}.pl #mp{right:auto;left:0}}
+</style>
+<div id="mu"><button id="mb" aria-expanded="false" aria-controls="mp">Sound</button><div id="mp" hidden><div id="ms" style="display:grid;gap:8px"></div>
+<label>Volume<input id="mv" type="range" min="0" max="100" value="60"></label><label class="c"><input id="mf" type="checkbox"><span>Funny sounds for answers</span></label><p>No sound? Check that your phone is not on silent.</p></div></div>
+<style>
+#who{border:0;padding:0;border-radius:10px;width:min(430px,calc(100vw - 32px));background:var(--cream);color:var(--ink);overflow:hidden}#who::backdrop{background:#1a0a08bf}
+#who .kn{height:150px;background:linear-gradient(#4a0d1800,#4a0d1859),url(wool.jpg) center/495px auto;display:flex;justify-content:center;align-items:flex-end}#who img{height:136px;display:block}
+#who form{padding:20px 24px 24px;display:grid;gap:12px}#who h2{font-size:29px;color:var(--red)}#who p{font-size:15.5px}#who label{display:grid;gap:5px;font-weight:600;font-size:15px}#who input{font:16px Inter,sans-serif;padding:13px;border:0;border-radius:6px;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px #C9A97A;width:100%}#who input:focus{outline:3px solid var(--copper)}#who .go{margin-top:4px}#who .m{background:var(--red);color:#fff}#who button:focus-visible{outline-color:var(--copper)}
+</style>
+<dialog id="who" aria-labelledby="wh"><div class="kn"><img src="cat.webp" alt="A white cat with wide, shocked eyes"></div><form id="wf"><h2 id="wh">Wait! Who are you?</h2><p>Write a name for the scoreboard. A nickname is fine. It stays on this device until you share your score.</p>
+<label>Your name<input id="wn1" maxlength="16" autocomplete="off" enterkeyhint="done"></label><div class="go"><button class="m">Let me in</button><button type="button" id="wl" class="q">Not now</button></div></form></dialog>
+<script src="questions.js"></script><script src="rm.js"></script><script src="sla.js"></script><script src="write.js"></script><script src="off.js"></script><script src="music.js"></script><script src="game.js"></script></body></html>
