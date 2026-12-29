@@ -1,8 +1,8 @@
-// Original background music, played live by the browser (no audio files, no existing songs).
+// Background music: a lo-fi track from a file, or an original piano piece played live by the browser.
 var Music=(()=>{
 const hz=n=>440*2**((n-69)/12);
 // One slow, soft piano piece. ch: left hand, one broken chord per bar. mel: right hand, one step per half beat, 0 is a rest.
-const SONGS={piano:{n:'Calm piano',bpm:63,
+const SONGS={rain:{n:'Rain (lo-fi)',file:'rain.mp3'},piano:{n:'Calm piano',bpm:63,
  ch:[[41,48,57,60],[38,45,53,60],[34,46,53,62],[36,48,55,64],[33,45,52,60],[38,45,53,57],[31,43,50,58],[36,43,53,58]],
  mel:[72,0,0,0,69,0,67,0, 65,0,0,0,0,0,0,0, 70,0,0,69,0,0,65,0, 67,0,0,0,0,0,0,0,
   76,0,0,0,72,0,71,0, 69,0,0,0,0,0,72,0, 70,0,0,0,67,0,65,0, 67,0,0,0,0,0,0,0]}};
@@ -57,15 +57,24 @@ s3:[(r,t)=>{crowd(r,t,1.1,.2);[76,79,83,88].forEach((n,i)=>box(r,t+i*.07,n,.16))
 s5:[(r,t)=>{brass(r,t,[60,64,67],.13);brass(r,t+.16,[64,67,72],.13);brass(r,t+.32,[67,72,76],.6);crowd(r,t+.3,1.9,.24);woo(r,t+.5,480)}],
 quack:[(r,t)=>{quack(r,t,290);quack(r,t+.24,270)},(r,t)=>{quack(r,t,330)}],duckno:[(r,t)=>{[0,.16,.32,.48].forEach((a,i)=>quack(r,t+a,300+i*22))}],
 low:[(r,t)=>{[62,61,60].forEach((n,i)=>wah(r,t+i*.32,n-5,.29));wah(r,t+.96,54,1.2,.7);quack(r,t+2.35,270)}]};
-const last={};let bus=null;
+// short recordings. They load once, after the first tap; until then the drawn sounds play
+const CLIP={oops:['oops.mp3','no'],gorilla:['gorilla.mp3','ape'],cat:['cat.mp3','meow']},buf={};
+const load=()=>{for(const k in CLIP)buf[k]=buf[k]||fetch(CLIP[k][0]).then(a=>{if(!a.ok)throw 0;return a.arrayBuffer()}).then(b=>new Promise((y,n)=>r.x.decodeAudioData(b,y,n))).catch(()=>null)};
+// the music file runs through the same volume control; it gets quieter while a recording plays
+let el=null,mus=null;const duck=(v,t)=>{if(mus)mus.gain.setTargetAtTime(v,t,.15)};
+function track(S){if(!el){el=new Audio();el.loop=true;mus=r.x.createGain();r.x.createMediaElementSource(el).connect(mus).connect(r.out)}if(!el.src.endsWith(S.file))el.src=S.file;el.play().catch(()=>{})}
+const last={};let bus=null,turn=0;
+function hush(){turn++;if(bus&&r){const o=bus.gain,t=r.x.currentTime;o.cancelScheduledValues(t);o.setTargetAtTime(0,t,.03);if(mus){mus.gain.cancelScheduledValues(t);duck(1,t)}bus=null}}
 let r=null,vol=.6,now=null,i=0,next=0,timer=0,fx=false;
-const wake=()=>{const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;if(!r)r=rig(new A(),vol);if(r.x.state!='running')r.x.resume().catch(()=>{});return r};
-function pump(){const S=SONGS[now];if(!S||!r||r.x.state!='running')return;if(next<r.x.currentTime)next=r.x.currentTime+.08;while(next<r.x.currentTime+.6){step(r,S,i++,next);next+=30/S.bpm}}
+const wake=()=>{const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;if(!r)r=rig(new A(),vol);if(r.x.state!='running')r.x.resume().catch(()=>{});if(fx)load();return r};
+function pump(){const S=SONGS[now];if(!S||S.file||!r||r.x.state!='running')return;if(next<r.x.currentTime)next=r.x.currentTime+.08;while(next<r.x.currentTime+.6){step(r,S,i++,next);next+=30/S.bpm}}
 const fade=v=>{if(r){const g=r.out.gain,t=r.x.currentTime;g.cancelScheduledValues(t);g.setTargetAtTime(v,t,.12)}};
-document.addEventListener('visibilitychange',()=>{if(!r)return;document.hidden?r.x.suspend():(now||fx)&&r.x.resume()});
+document.addEventListener('visibilitychange',()=>{if(!r)return;if(document.hidden){r.x.suspend();el&&el.pause()}else if(now||fx){r.x.resume();if(el&&now&&SONGS[now].file)el.play().catch(()=>{})}});
 return{SONGS,FX,rig,step,
- play(k){clearInterval(timer);now=SONGS[k]?k:null;if(!now)return;if(!wake())return;fade(vol);i=0;next=0;pump();timer=setInterval(pump,150)},
- volume(v){vol=v;fade(v)},effects(v,quiet){fx=v;if(v&&!quiet)wake()},
- ping(k){if(!fx||!wake())return;if(bus){const o=bus.gain,t=r.x.currentTime;o.cancelScheduledValues(t);o.setTargetAtTime(0,t,.03)}
+ play(k){clearInterval(timer);now=SONGS[k]?k:null;if(el&&!(now&&SONGS[now].file))el.pause();if(!now)return;if(!wake())return;fade(vol);if(SONGS[now].file)return track(SONGS[now]);i=0;next=0;pump();timer=setInterval(pump,150)},
+ volume(v){vol=v;fade(v)},effects(v,quiet){fx=v;if(!v)hush();if(v&&!quiet)wake()},hush,
+ ping(k){if(!fx||!wake())return;hush();if(!CLIP[k])return synth(k);const me=turn,at=Date.now();
+  buf[k].then(b=>{if(me!=turn||!fx)return;if(!b||Date.now()-at>2500)return synth(CLIP[k][1]);bus=r.x.createGain();bus.gain.value=.9;bus.connect(r.out);const s=r.x.createBufferSource(),t=r.x.currentTime+.02;s.buffer=b;s.connect(bus);s.start(t);duck(.25,t);duck(1,t+b.duration)})}}
+function synth(k){
   bus=r.x.createGain();bus.connect(r.out);const q={x:r.x,out:bus,d:r.d,nb:r.nb},t=r.x.currentTime+.03;
-  if(k=='tap')return box(q,t,72,.07);const L=FX[k];let n;do n=Math.floor(Math.random()*L.length);while(L.length>1&&n==last[k]);last[k]=n;L[n](q,t)}}})();
+  if(k=='tap')return box(q,t,72,.07);const L=FX[k];let n;do n=Math.floor(Math.random()*L.length);while(L.length>1&&n==last[k]);last[k]=n;L[n](q,t)}})();

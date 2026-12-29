@@ -4,7 +4,7 @@ for(const k in Q)Q[k].forEach((q,i)=>EVERY.push({...q,k,i,id:k+'-'+i}));
 // EVERY has all questions, so that old saved games still open. ALL has only the ones that the game asks
 const ALL=EVERY.filter(q=>!isOff(q.k,q.i)),size=k=>ALL.filter(q=>q.k==k).length;
 const by=Object.fromEntries(EVERY.map(q=>[q.id,q])),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-let store={best:null,miss:[],top:{},got:[],cur:null,tune:'piano',vol:55,snd:true,name:'',pts:0,run:0,runb:0,rush:0,daily:null,days:0,asked:false,duck:[],board:{},mod:'soc',bests:{},dm:{},wr:{},seen:{}};
+let store={best:null,miss:[],top:{},got:[],cur:null,tune:'rain',tv:0,vol:55,snd:true,name:'',pts:0,run:0,runb:0,rush:0,daily:null,days:0,asked:false,duck:[],board:{},mod:'soc',bests:{},dm:{},wr:{},seen:{}};
 try{store={...store,...JSON.parse(localStorage.getItem('slx')||'{}')}}catch(e){}
 // the modules. c: the letter in front of a challenge code. Each module has ten topics, one for each part of the sweater
 const MOD={soc:{n:'Sociolinguistics',c:'',w:'sociolinguistics',nt:'The real exam asks you to write answers. Use this game to check that you understand the ideas, then practise writing with the study book. These questions were made for revision. They are not from the teacher.'},
@@ -142,7 +142,7 @@ function award(e){store.seen[e.id]=met({id:e.id})+1;const good=ok(e),m=new Set(s
  if(good){m.delete(e.id);if(G.mode!='rush'&&!had)store.got.push(e.id);e.p=had?2:G.mode=='rush'?3:e.h?5:10;if(G.mode!='exam'){store.run++;store.runb=Math.max(store.runb,store.run);e.p+=store.run>=10?5:store.run>=5?3:store.run>=3?1:0}store.pts+=e.p}
  else{m.add(e.id);if(G.mode!='exam')store.run=0}store.miss=[...m]}
 function pick(o){const e=G.q[G.i];if(e.x.includes(o))return;if(G.mode=='exam'){e.a=o;Music.ping('tap');return draw()}if(e.a!==null)return;e.a=o;award(e);e.say=any((ok(e)?PURR:HISS).filter(z=>z!=G.said));G.said=e.say;save();
- const g=ok(e),r=store.run;Music.ping(!g?'no':G.mode=='rush'?'tap':r%10==0?'win':r==5?'s5':r==3?'s3':'ok');
+ const g=ok(e),r=store.run;Music.ping(!g?(G.mode!='rush'&&Math.random()<.25?'oops':'no'):G.mode=='rush'?'tap':r%10==0?'win':r==5?'s5':r==3?'s3':'ok');
  if(G.mode=='rush'){if(g)G.got++;else G.end-=3e3;draw(0,g);const me=G;setTimeout(()=>{if(G!==me||G.over)return;if(G.i<G.q.length-1){G.i++;draw()}else finish()},g?280:900);return}
  draw(0,g);$('next').focus({preventScroll:true})}
 const has=k=>ALL.filter(q=>q.k==k&&store.got.includes(q.id)).length;
@@ -150,11 +150,11 @@ const has=k=>ALL.filter(q=>q.k==k&&store.got.includes(q.id)).length;
 const met=q=>store.seen[q.id]||(store.got.includes(q.id)||store.miss.includes(q.id)?1:0),fresh=a=>mix(a).sort((x,y)=>met(x)-met(y));
 function round(k){const a=ALL.filter(q=>q.k==k),n=a.filter(q=>!store.got.includes(q.id)),b=n.length?n:a;start('topic',mix(fresh(b).slice(0,Math.ceil(b.length/Math.ceil(b.length/10)))),{k})}
 $('hint').onclick=()=>{const e=G.q[G.i];if(e.h++){const w=mix([1,2,3].filter(o=>!e.x.includes(o)));e.x.push(w[0])}else Music.ping('meow');draw()};
-$('next').onclick=()=>{if(G.i<G.q.length-1){G.i++;draw(1)}else finish()};$('back').onclick=()=>{if(G.i){G.i--;draw(1)}};
+$('next').onclick=()=>{Music.hush();if(G.i<G.q.length-1){G.i++;draw(1)}else finish()};$('back').onclick=()=>{if(G.i){G.i--;draw(1)}};
 $('quit').onclick=()=>{if(G.mode=='rush')return finish();keep();home()};addEventListener('pagehide',keep);
 $('cont').onclick=()=>{G=store.cur;if(G.end)G.end=Date.now()+G.left;run()};
 const newExam=()=>start('exam',mix(KS().flatMap(k=>fresh(ALL.filter(q=>q.k==k)).slice(0,T[k].x))));
-const rush=()=>{G=null;show('ready');$('rt').textContent=any(COACH);Music.ping('ape')},rushGo=()=>start('rush',fresh(POOL().filter(q=>!q.g&&q.q.length<150&&calmQ(q))));
+const rush=()=>{G=null;show('ready');$('rt').textContent=any(COACH);Music.ping('gorilla')},rushGo=()=>start('rush',fresh(POOL().filter(q=>!q.g&&q.q.length<150&&calmQ(q))));
 function daily(){const d=day(),m=mo(),o=today();if(o&&o.d==d){G={mode:'daily',m,over:1,old:1,q:o.q,k:null};return finish()}const r=seeded('daily'+(m=='soc'?'':m)+d),ks=mix(KS(),r).slice(0,5);start('daily',ks.map(k=>mix(ALL.filter(q=>q.k==k),r)[0]),{r,d})}
 const AB='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',newCode=()=>MOD[mo()].c+Array.from({length:5},()=>AB[Math.random()*AB.length|0]).join('');
 const codeMod=c=>c.length==5?'soc':Object.keys(MOD).find(m=>MOD[m].c&&MOD[m].c==c[0]);
@@ -219,7 +219,7 @@ const askName=()=>{if(store.name||store.asked||!$('who').showModal)return;$('who
 $('wf').onsubmit=e=>{e.preventDefault();const v=$('wn1').value.trim();if(!v)return $('wn1').focus();setName(v);store.asked=true;save();$('who').close();hello();Music.ping('meow')};
 $('wl').onclick=()=>$('who').close();$('who').addEventListener('close',()=>{store.asked=true;save()});
 // ---- home
-function home(){G=null;D=null;show('home');hello();const u=store.cur&&store.cur.q&&store.cur.q.every(e=>by[e.id])?store.cur:null;$('cont').hidden=!u;
+function home(){Music.hush();G=null;D=null;show('home');hello();const u=store.cur&&store.cur.q&&store.cur.q.every(e=>by[e.id])?store.cur:null;$('cont').hidden=!u;
  if(u)$('cont').textContent=`Continue ${{exam:'my exam',topic:u.k?T[u.k].n.split(',')[0]:'',daily:'today’s five',duel:'the challenge'}[u.mode]||'my mistakes'} (${u.i+1} of ${u.q.length})`;
  const m0=mo(),ks=KS(),pool=POOL(),open=ks.filter(k=>has(k)<size(k)).sort((a,b)=>has(b)-has(a)),nx=open[0]||ks[9],j=pc(pool);
  $('mods').innerHTML=Object.keys(MOD).map(m=>`<button data-m="${m}" aria-pressed="${m==m0}">${MOD[m].n}<small>${pc(POOL(m))}% done</small></button>`).join('');$('lead').textContent=`${pool.length} ${MOD[m0].w} questions. Right answers knit your sweater. How much can you finish before the exam?`;$('books').hidden=$('bkgo').hidden=false;$('bks').innerHTML=[m0,...Object.keys(MOD).filter(m=>m!=m0)].map((m,i)=>`<a href="${WEB?BOOK[m][0]:'#'}" ${WEB?'download':'data-b="'+m+'"'} class="${i?'':'now'}"><svg viewBox="0 0 44 52" aria-hidden="true"><path d="M5 2h23l11 11v35a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#FBEFCF"/><path d="M28 2v11h11z" fill="#D9B77A"/><g class="ar"><path d="M21 17v17M13 27l8 8 8-8" fill="none" stroke="#7A1B28" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M12 42h18" stroke="#7A1B28" stroke-width="3.6" stroke-linecap="round"/></svg><span><b>${MOD[m].n}</b><small>Study book, ${WEB?'PDF, ':''}${BOOK[m][1]} pages</small></span><em>${WEB?'Download':'Open the book'}</em></a>`).join('');$('wrb').textContent=`Write answers (${W[m0].filter((_,i)=>wr(i).d).length} of ${W[m0].length})`;$('nt').textContent=MOD[m0].nt+' Your progress is saved on this device.';$('knitnext').dataset.k=nx;$('knitnext').className=u?'q':'';$('knitnext').textContent='Play: '+T[nx].n.split(/,| and /)[0];$('swt').textContent=j==100?'My sweater is finished':'My sweater ('+j+'%)';
@@ -231,7 +231,7 @@ function home(){G=null;D=null;show('home');hello();const u=store.cur&&store.cur.
 const sweater=()=>{show('sweater');jumper();const j=pc(POOL()),k=$('knitnext').dataset.k;$('jp').textContent=j==100?`Your ${MOD[mo()].n} sweater is finished!`:j?`Your ${MOD[mo()].n} sweater is ${j}% knitted`:`Your ${MOD[mo()].n} sweater is not started yet`;$('wn').textContent=j==100?'Practise again':'Knit the '+part(k).toLowerCase()};
 // the landscape follows the clock; the small button changes it
 const SKY=['day','dusk','night'],hour=new Date().getHours();let sky=hour>=7&&hour<16?0:hour>=5&&hour<19?1:2;const paint=()=>{$('hero').className='hero '+SKY[sky];$('sun').textContent='Light: '+['morning','sunset','night'][sky]};paint();$('sun').onclick=()=>{sky=(sky+1)%3;paint()};
-$('rgo').onclick=rushGo;$('fg').onclick=()=>rush();$('fc').onclick=()=>{Music.ping('meow');misses().length?$('miss').onclick():round($('knitnext').dataset.k)};$('rx').onclick=()=>home();
+$('rgo').onclick=rushGo;$('fg').onclick=()=>rush();$('fc').onclick=()=>{misses().length?$('miss').onclick():round($('knitnext').dataset.k);Music.ping('cat')};$('rx').onclick=()=>home();
 $('mods').onclick=e=>{const b=e.target.closest('button');if(b){store.mod=b.dataset.m;save();const y=scrollY;home();scrollTo(0,y);$('mods').querySelector('[aria-pressed=true]').focus({preventScroll:true})}};
 $('sw').onclick=sweater;// the reader: page pictures load when they come near the screen
 let rz=0;const RZ=[1,1.5,2.1,2.8],zoom=d=>{const v=$('rdv'),o=RZ[rz],y=(v.scrollTop+v.clientHeight/2)/v.scrollHeight,x=(v.scrollLeft+v.clientWidth/2)/v.scrollWidth;rz=Math.max(0,Math.min(3,rz+d));$('rds').style.setProperty('--z',RZ[rz]);$('rdm').disabled=!rz;$('rdp').disabled=rz==3;v.scrollTop=y*v.scrollHeight-v.clientHeight/2;v.scrollLeft=x*v.scrollWidth-v.clientWidth/2};
@@ -252,7 +252,7 @@ let rw=0;addEventListener('resize',()=>{if(innerWidth==rw)return;rw=innerWidth;i
 // ---- sound panel
 const songs=()=>{$('ms').innerHTML=[['','Music off'],...Object.entries(Music.SONGS).map(([k,v])=>[k,v.n])].map(([k,n])=>`<button data-s="${k}" aria-pressed="${store.tune==k}">${n}</button>`).join('')};
 const panel=v=>{$('mp').hidden=!v;$('mb').setAttribute('aria-expanded',v)};
-if(store.tune&&!Music.SONGS[store.tune])store.tune='piano';$('mv').value=store.vol;$('mf').checked=store.snd;Music.volume(store.vol/100);Music.effects(store.snd,1);songs();
+if(!store.tv){if(store.tune=='piano')store.tune='rain';store.tv=1}if(store.tune&&!Music.SONGS[store.tune])store.tune='rain';$('mv').value=store.vol;$('mf').checked=store.snd;Music.volume(store.vol/100);Music.effects(store.snd,1);songs();
 $('mb').onclick=()=>panel($('mp').hidden);$('ms').onclick=e=>{const b=e.target.closest('button');if(!b)return;begun=1;store.tune=b.dataset.s;save();Music.play(store.tune);songs()};
 $('mv').oninput=()=>{store.vol=+$('mv').value;Music.volume(store.vol/100);save()};$('mf').onchange=()=>{store.snd=$('mf').checked;save();Music.effects(store.snd);Music.ping('ok')};
 addEventListener('pointerdown',e=>{if(!$('mu').contains(e.target))panel(false)});addEventListener('keydown',e=>{if(e.key=='Escape')panel(false)});
